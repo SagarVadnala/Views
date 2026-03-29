@@ -1,0 +1,98 @@
+﻿@* @model List<EmployeeViewModel> *@
+@* for 2 models we need to pass a wraper class *@
+
+@model EmployeeCustomerWrapper
+
+
+<h1>Employee Index Page</h1>
+
+@* @foreach (var employee in Model)
+{
+    <div>
+        <h2>@Model.Name</h2>
+        <p>Position: @employee.Position</p>
+        <p>Department: @employee.Department</p>
+    </div>
+} *@
+
+
+@* <ul>
+    <li>Name: @Model.Name</li>
+    <li>Position: @Model.Id</li>
+    
+ *@</ul> @* ERROR:  InvalidOperationException: The model item passed into the ViewDataDictionary is of type 
+    'System.Collections.Generic.List`1[Views.Models.EmployeeViewModel]',
+but this ViewDataDictionary instance requires a model item of type 'Views.Models.EmployeeViewModel'.
+If I remove List<> for Model
+
+*@
+
+@* StandardView *@
+@* <ul>
+    @foreach (var result in Enumerable.Range(1, 10))
+    {
+        <li> @AddNum(result, 1)</li>
+
+    }
+</ul>
+@functions{
+    int AddNum(int a, int b)
+    {
+        return a + b;
+    }
+}
+ *@   
+ 
+@* 
+    Strongy TYPE VIEW TO PASS DATA FROM CONTROLLER TO VIEW 
+    wE CAN CREATE ONLY 1 MODEL IN A VIEW, BUT WE CAN PASS A LIST OF MODEL TO THE VIEW AS IN EmployeeViewModels
+
+*@
+
+<h1>Customers </h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            
+            </thead>
+    <tbody>
+            @foreach (var employee in Model.Customers)
+        {
+            <tr>
+                <td>@employee.Id</td>
+                <td>@employee.Name</td>
+                
+            </tr>
+        }
+    </table>
+
+        <h1>Employee </h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+            
+                </thead>
+                <tbody>
+                    @foreach (var employee in Model.Employees)
+                    {
+                        <tr>
+                            <td>@employee.Id</td>
+                            <td>@employee.Name</td>
+                
+                        </tr>
+                    }
+                </table>
+
+                <hr />
+
+                <partial name="_UserDemographics" />
+
+                
+
+                <hr />
+
+ 

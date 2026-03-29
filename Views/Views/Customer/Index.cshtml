@@ -1,0 +1,43 @@
+﻿@model PaetialViewModelWrapper
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<h4>CustomerViewModel</h4>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+            @foreach (var Model in Model.Customers)
+            {
+                <tr>
+                <td>@Model.Id</td>
+                <td>@Model.Name</td>
+                <td>@Model.partialViewModel.Address</td>
+                </tr>
+            }
+       
+    </tbody>
+<</table>
+    <hr />
+
+   <div>
+
+        <div class="StronglytypedOPartialView">
+
+         @await  Html.PartialAsync("_PartialView", Model.partialViewModel)
+        </div>
+   </div>
+
+

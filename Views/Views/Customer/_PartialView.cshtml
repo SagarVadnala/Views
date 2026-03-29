@@ -1,0 +1,21 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model PartialViewModel
+<h1>Partial View</h1>
+@* 
+<p>This is a partial view that can be included in other views.</p>
+
+<p> Partial is goog for until the content is static If I make it strongly types View it will be deficult to IMPlement</p> *@
+
+@if (Model != null)
+{
+    <h4>Address: @Model.Address</h4>
+}
+else
+{
+    <p>No customer details available.</p>
+}
+    
